@@ -34,9 +34,6 @@ body {
   user-select: none;
 }
 
-.hidden {
-  display: none !important;
-}
 /* =========================================
    SPLASH SCREEN AWAL (BLANK HITAM + LOGO)
    ========================================= */
@@ -47,9 +44,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 999;
+  z-index: 1000;
   opacity: 1;
-  transition: opacity 0.52s ease;
+  transition: opacity 0.12s ease;
+}
+.splash-screen.hidden {
+  display: none;
 }
 
 .splash-screen.fade-out {
@@ -58,10 +58,88 @@ body {
 }
 
 .splash-logo {
-  width: 270px;
-  height: 270px;
+  width: 250px;
+  height: 250px;
   object-fit: contain;
   display: block;
+}
+
+/* =========================================
+   LOADING TIKTOK (2 LINGKARAN MERAH & CYAN)
+   ========================================= */
+.tt-loader-screen {
+  position: fixed;
+  inset: 0;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 990;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.tt-loader-screen.hidden {
+  display: none;
+}
+
+.tt-loader-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.tt-spinner {
+  position: relative;
+  width: 28px;
+  height: 14px;
+}
+
+.tt-dot {
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+
+.tt-dot-cyan {
+  left: 0;
+  background-color: #25f4ee;
+  animation: ttOrbitCyan 0.72s infinite ease-in-out;
+}
+
+.tt-dot-red {
+  right: 0;
+  background-color: #fe2c55;
+  animation: ttOrbitRed 0.72s infinite ease-in-out;
+}
+
+@keyframes ttOrbitCyan {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+    z-index: 1;
+  }
+  50% {
+    transform: translateX(14px) scale(0.88);
+    z-index: 2;
+  }
+}
+
+@keyframes ttOrbitRed {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+    z-index: 2;
+  }
+  50% {
+    transform: translateX(-14px) scale(0.88);
+    z-index: 1;
+  }
+}
+
+.hidden {
+  display: none !important;
 }
 
 /* Shell Utama: Full-screen di HP, Proporsional Portrait di Desktop */
