@@ -1,0 +1,9 @@
+{
+  "appId": "com.simulasi.offlineapp",
+  "appName": "TikTok",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#ffffff"
+  }
+}

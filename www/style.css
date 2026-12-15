@@ -1,0 +1,897 @@
+:root {
+  --bg-light: #ffffff;
+  --bg-dark: #000000;
+  --text-primary: #161823;
+  --text-secondary: #75767b;
+  --text-muted: #9fa1a6;
+  --icon-offline: #b0b2b8;
+  --badge-bg: #f1f1f2;
+  --search-bg: #f1f1f2;
+  --accent-cyan: #25f4ee;
+  --accent-pink: #fe2c55;
+  --coin-gold: #f7c623;
+  --header-height: 52px;
+  --bottom-nav-height: 58px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: #121212;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-primary);
+  overflow: hidden;
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Shell Utama: Full-screen di HP, Proporsional Portrait di Desktop */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--bg-light);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 481px) {
+  .app-shell {
+    box-shadow: 0 0 28px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* =========================================
+   HEADER BAGIAN ATAS (FEED / SIMULASI)
+   ========================================= */
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: 10px;
+  padding-right: 10px;
+  background-color: var(--bg-light);
+  border-bottom: 1px solid rgba(22, 24, 35, 0.06);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+  opacity: 0.65;
+}
+
+.icon-live {
+  width: 26px;
+  height: 22px;
+}
+
+.icon-search,
+.icon-back,
+.icon-edit,
+.icon-footprints,
+.icon-add-user,
+.icon-menu {
+  width: 26px;
+  height: 26px;
+}
+
+/* Navigasi Horizontal di Tengah Header */
+.top-nav-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.top-nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.top-nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 14px;
+  padding: 0 6px;
+  width: max-content;
+}
+
+.top-nav-item {
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 10px 2px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.18s ease, transform 0.12s ease;
+}
+
+.tab-btn:active {
+  transform: scale(0.95);
+}
+
+.tab-btn.active {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 2.5px;
+  border-radius: 2px;
+  background-color: var(--text-primary);
+}
+
+/* =========================================
+   HEADER MODE PENCARIAN
+   ========================================= */
+.search-topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: 6px;
+  padding-right: 10px;
+  background-color: var(--bg-light);
+  border-bottom: 1px solid rgba(22, 24, 35, 0.06);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.search-form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.search-input-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 6px;
+  background-color: var(--search-bg);
+  min-width: 0;
+}
+
+.search-box-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  outline: none;
+  user-select: text;
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.search-input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.search-submit-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent-pink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.14s ease, transform 0.12s ease;
+}
+
+.search-submit-btn:active {
+  opacity: 0.65;
+  transform: scale(0.95);
+}
+
+/* =========================================
+   HEADER BAGIAN ATAS (HALAMAN PROFIL)
+   ========================================= */
+.profile-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: 10px;
+  padding-right: 10px;
+  background-color: var(--bg-light);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.profile-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffb812, var(--coin-gold));
+  border: 1.8px solid #ffe47a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.profile-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* =========================================
+   HEADER SUB-HALAMAN (DARI MENU GARIS TIGA)
+   ========================================= */
+.subpage-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: 8px;
+  padding-right: 12px;
+  background-color: var(--bg-light);
+  border-bottom: 1px solid rgba(22, 24, 35, 0.06);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.subpage-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.subpage-spacer {
+  width: 36px;
+  height: 36px;
+}
+
+/* =========================================
+   KONTEN UTAMA & MODE BLANK PUTIH PENUH
+   ========================================= */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-content.is-profile-mode {
+  justify-content: flex-start;
+  align-items: stretch;
+  overflow-y: auto;
+}
+
+/* Blank putih penuh saat refresh transisi */
+.app-shell.is-full-blank {
+  background-color: #ffffff;
+}
+
+.app-shell.is-full-blank .top-header,
+.app-shell.is-full-blank .search-topbar,
+.app-shell.is-full-blank .profile-topbar,
+.app-shell.is-full-blank .subpage-topbar,
+.app-shell.is-full-blank .bottom-nav,
+.app-shell.is-full-blank .main-content > :not(#refreshSpinner) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
+/* Blank putih hanya pada area konten utama (header atas & navigasi bawah tetap tampil) */
+.main-content.is-content-blank {
+  background-color: #ffffff;
+}
+
+.main-content.is-content-blank > :not(#refreshSpinner) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
+.main-content.is-page-blank .profile-view,
+.main-content.is-page-blank .offline-state {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
+/* Halaman Profil */
+.profile-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  background-color: var(--bg-light);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.profile-info-section {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 16px 10px;
+}
+
+.profile-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-display-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+
+.profile-handle {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+
+.profile-stats {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.stat-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+
+.stat-item:active {
+  opacity: 0.65;
+}
+
+.stat-count {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+/* Foto Profil Lingkaran Polos */
+.profile-avatar-wrap {
+  flex-shrink: 0;
+}
+
+.profile-avatar-img {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-bio {
+  padding: 0 16px 14px;
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--text-primary);
+}
+
+/* 4 Tab Ikon pada Profil */
+.profile-subtabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid rgba(22, 24, 35, 0.08);
+  background-color: var(--bg-light);
+}
+
+.profile-subtab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.profile-subtab:active {
+  opacity: 0.7;
+}
+
+.profile-subtab.active {
+  color: var(--text-primary);
+}
+
+.profile-subtab.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 1px;
+}
+
+.subtab-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Area Kosong di Bawah Profil dengan Pesan Tidak Ada Koneksi Internet */
+.profile-offline-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  background-color: var(--bg-light);
+}
+
+/* =========================================
+   KOMPONEN STATUS OFFLINE
+   ========================================= */
+.offline-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 290px;
+  padding: 16px;
+  text-align: center;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.offline-state.is-refreshing {
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+}
+
+.offline-icon-wrapper {
+  margin-bottom: 14px;
+  color: var(--icon-offline);
+}
+
+.offline-icon {
+  width: 64px;
+  height: 64px;
+  display: block;
+}
+
+.offline-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.offline-desc {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Animasi Refresh Dua Titik Khas Media Sosial */
+.refresh-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 45;
+}
+
+.refresh-spinner.visible {
+  opacity: 1;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-cyan {
+  background-color: var(--accent-cyan);
+  animation: bounceCyan 0.45s infinite alternate ease-in-out;
+}
+
+.dot-pink {
+  background-color: var(--accent-pink);
+  animation: bouncePink 0.45s infinite alternate ease-in-out;
+}
+
+@keyframes bounceCyan {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    transform: translateX(12px) scale(0.85);
+  }
+}
+
+@keyframes bouncePink {
+  0% {
+    transform: translateX(0) scale(0.85);
+  }
+  100% {
+    transform: translateX(-12px) scale(1);
+  }
+}
+
+/* =========================================
+   DRAWER MENU GESER DARI KANAN (GARIS TIGA)
+   ========================================= */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  z-index: 30;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.right-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 82%;
+  max-width: 390px;
+  height: 100dvh;
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  background-color: var(--bg-light);
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.14);
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+  z-index: 35;
+}
+
+.right-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-group {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(22, 24, 35, 0.07);
+}
+
+.drawer-group:last-child {
+  border-bottom: none;
+}
+
+.drawer-section-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 10px 18px 6px;
+}
+
+.drawer-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+
+.drawer-menu-item:active {
+  background-color: rgba(22, 24, 35, 0.05);
+}
+
+.drawer-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.drawer-icon {
+  width: 21px;
+  height: 21px;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.drawer-chevron {
+  font-size: 18px;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+/* =========================================
+   NAVIGASI BAGIAN BAWAH
+   ========================================= */
+.bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  min-height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  padding-top: 6px;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  padding-left: 4px;
+  padding-right: 4px;
+  background-color: var(--bg-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  padding: 2px 0;
+  transition: color 0.15s ease, transform 0.12s ease;
+}
+
+.nav-item:active {
+  transform: scale(0.92);
+}
+
+.nav-item.active {
+  color: #ffffff;
+}
+
+.nav-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.nav-item.active .nav-icon {
+  stroke-width: 2.3;
+}
+
+.notif-dot {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-pink);
+  border: 1.5px solid var(--bg-dark);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.nav-item.active .nav-label {
+  font-weight: 700;
+}
+
+/* Tombol Tengah (+) Khas Media Sosial */
+.create-btn-wrapper {
+  justify-content: center;
+}
+
+.create-btn {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 30px;
+}
+
+.create-layer {
+  position: absolute;
+  top: 0;
+  width: 38px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.layer-cyan {
+  left: 0;
+  background-color: var(--accent-cyan);
+}
+
+.layer-pink {
+  right: 0;
+  background-color: var(--accent-pink);
+}
+
+.layer-white {
+  left: 3px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plus-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Responsif untuk Layar Sangat Kecil (< 350px) */
+@media (max-width: 350px) {
+  .top-nav-list {
+    gap: 10px;
+  }
+
+  .tab-btn {
+    font-size: 13.5px;
+  }
+
+  .nav-label {
+    font-size: 9.5px;
+  }
+
+  .profile-display-name {
+    font-size: 18px;
+  }
+
+  .profile-avatar-img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .offline-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .offline-title {
+    font-size: 15.5px;
+  }
+
+  .offline-desc {
+    font-size: 12.5px;
+  }
+}
