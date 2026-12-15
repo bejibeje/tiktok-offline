@@ -33,7 +33,12 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
           if [ -f "logo.png" ]; then
-            for dir in android/app/src/main/res/mipmap-*; do
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-hdpi \
+                       android/app/src/main/res/mipmap-mdpi \
+                       android/app/src/main/res/mipmap-xhdpi \
+                       android/app/src/main/res/mipmap-xxhdpi \
+                       android/app/src/main/res/mipmap-xxxhdpi; do
               if [ -d "$dir" ]; then
                 convert logo.png -resize 192x192 "$dir/ic_launcher.png"
                 convert logo.png -resize 192x192 "$dir/ic_launcher_round.png"
