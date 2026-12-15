@@ -1,13 +1,44 @@
 document.addEventListener("DOMContentLoaded", () => {
   const splashScreen = document.getElementById("splashScreen");
+  const tiktokLoader = document.getElementById("tiktokLoader");
+
+  const startTikTokLoader = (durationMs = 1200) => {
+    if (!tiktokLoader) return;
+    tiktokLoader.classList.remove("hidden", "fade-out");
+
+    setTimeout(() => {
+      tiktokLoader.classList.add("fade-out");
+      setTimeout(() => {
+        tiktokLoader.classList.add("hidden");
+      }, 150);
+    }, durationMs);
+  };
 
   if (splashScreen) {
     setTimeout(() => {
+      // Aktifkan loader 2 lingkaran di bawah splash sebelum splash memudar
+      if (tiktokLoader) {
+        tiktokLoader.classList.remove("hidden", "fade-out");
+      }
+
       splashScreen.classList.add("fade-out");
+
       setTimeout(() => {
         splashScreen.classList.add("hidden");
-      }, 220);
-    }, 1800);
+
+        // Mulai hitung durasi loader 2 lingkaran setelah splash benar-benar hilang
+        if (tiktokLoader) {
+          setTimeout(() => {
+            tiktokLoader.classList.add("fade-out");
+            setTimeout(() => {
+              tiktokLoader.classList.add("hidden");
+            }, 150);
+          }, 2100);
+        }
+      }, 120);
+    }, 2100);
+  } else {
+    startTikTokLoader(1200);
   }
   const appShell = document.querySelector(".app-shell");
   const topTabButtons = document.querySelectorAll(".tab-btn");
