@@ -1,4 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const splashScreen = document.getElementById("splashScreen");
+
+  if (splashScreen) {
+    setTimeout(() => {
+      splashScreen.classList.add("fade-out");
+      setTimeout(() => {
+        splashScreen.classList.add("hidden");
+      }, 220);
+    }, 1800);
+  }
   const appShell = document.querySelector(".app-shell");
   const topTabButtons = document.querySelectorAll(".tab-btn");
   const bottomNavButtons = document.querySelectorAll(".nav-item");
